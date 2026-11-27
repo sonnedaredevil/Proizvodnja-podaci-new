@@ -543,6 +543,8 @@ MAPA_PROJEKATA = {
     "Rotor L4 APP550": "APP550",
     "Rotor L5 APP550": "APP550",
     "Rotor L6 APP550": "APP550",
+    "Rotor L7 APP550": "APP550",
+    "Rotor L9 APP550": "APP550",
 
     "DMC EMR4 ROTOR": "VITESKO EMR4",
     "DMC EMR4 STATOR": "VITESKO EMR4",
@@ -632,6 +634,8 @@ MAPA_PROCESA = {
     "Rotor L4 APP550": "ROTOR",
     "Rotor L5 APP550": "ROTOR",
     "Rotor L6 APP550": "ROTOR",
+    "Rotor L7 APP550": "ROTOR",
+    "Rotor L9 APP550": "ROTOR",
     "Rotor L8 APP350": "ROTOR",
     "Rotor L10 LK-4": "ROTOR",
     "Rotor L10 LK4": "ROTOR",
