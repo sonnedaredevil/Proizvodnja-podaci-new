@@ -563,6 +563,9 @@ MAPA_PROJEKATA = {
     "Rotor L10 LK4": "LK-4",
     "Rotor L10 LK 4": "LK-4",
 
+    "Welding LK3": "LK-3",
+    "Welding LK4": "LK-4",
+
     # Varijante koje se mogu pojaviti u nazivima tabova.
     "AIDA 7 APP350": "APP350",
     "AIDA L7 APP350": "APP350",
@@ -608,6 +611,8 @@ MAPA_PROCESA = {
     "Stator L5": "WELDING",
     "HEATING VITESCO STATOR": "WELDING",
     "HEATING VITESCO ROTOR": "WELDING",
+    "Welding LK3": "WELDING",
+    "Welding LK4": "WELDING",
 
     "DMC L1 APP550": "DMC",
     "DMC L2 APP550": "DMC",
@@ -966,7 +971,11 @@ def projekat_iz_masine(masina):
     if "app550" in t:
         return "APP550"
 
-    if "lk4" in t or "lk3" in t:
+    # AIDA LK-3 ostaje u LK-4 preko MAPA_PROJEKATA (proverava se pre ovoga).
+    if "lk3" in t:
+        return "LK-3"
+
+    if "lk4" in t:
         return "LK-4"
 
     if "emr4" in t or "vitesco" in t or "vitesko" in t:
@@ -987,7 +996,7 @@ def proces_iz_masine(masina):
     if t.startswith("aida"):
         return "STAMPING"
 
-    if t.startswith("stator") or "heatingvitescostator" in t or "heatingviteskostator" in t:
+    if t.startswith("welding") or t.startswith("stator") or "heatingvitescostator" in t or "heatingviteskostator" in t:
         return "WELDING"
 
     if t.startswith("rotor"):
@@ -3514,7 +3523,7 @@ if not df_zastoji.empty:
 df_valid = df.dropna(subset=["Datum"]).copy()
 svi_datumi = sorted(df_valid["Datum"].dt.date.unique())
 
-redosled_projekata = ["APP350", "APP550", "VITESKO EMR4", "LK-4", "OSTALO"]
+redosled_projekata = ["APP350", "APP550", "VITESKO EMR4", "LK-3", "LK-4", "OSTALO"]
 svi_projekti = [p for p in redosled_projekata if p in df["Projekat"].dropna().unique()]
 for p in sorted(df["Projekat"].dropna().unique()):
     if p not in svi_projekti:
